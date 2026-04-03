@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PancasilaKLS2 - Semester 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #facc15; /* Dominan Kuning */
+            color: #111827; /* Hitam */
+            overflow-x: hidden;
+        }
+
+        /* Latar Belakang Animasi Lingkaran */
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.05); /* Hitam transparan */
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* Neo-Brutalism Styles */
+        .brutal-box {
+            background-color: #ffffff;
+            border: 4px solid #000000;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+            transition: all 0.2s ease-in-out;
+        }
+        .brutal-button {
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+            transition: all 0.2s ease-in-out;
+        }
+        .brutal-button:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .brutal-card-hover:hover {
+            transform: translate(6px, 6px);
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+
+        /* Slide Animation untuk Kuis */
+        .slide-in {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #facc15; border-left: 2px solid #000; }
+        ::-webkit-scrollbar-thumb { background: #000; border-radius: 0px; border: 2px solid #facc15; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Animasi Background Lingkaran -->
+    <div class="bg-circles">
+        <div class="circle" style="width: 400px; height: 400px; left: -100px; top: -50px; animation-duration: 12s;"></div>
+        <div class="circle" style="width: 200px; height: 200px; right: 5%; top: 15%; animation-duration: 8s;"></div>
+        <div class="circle" style="width: 500px; height: 500px; bottom: -150px; right: -100px; animation-duration: 18s;"></div>
+        <div class="circle" style="width: 150px; height: 150px; left: 20%; bottom: 10%; animation-duration: 10s;"></div>
+        <div class="circle" style="width: 80px; height: 80px; left: 50%; top: 40%; animation-duration: 14s;"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-gray-900 text-yellow-400 border-b-4 border-black sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showView('home')">
+                <span class="text-3xl">🐝</span>
+                <div class="flex flex-col">
+                    <h1 class="text-2xl font-black tracking-wide leading-none">PancasilaKLS2</h1>
+                    <span class="text-xs font-bold text-white tracking-widest uppercase">Semester 1</span>
+                </div>
+            </div>
+            <button onclick="showView('home')" class="bg-yellow-400 text-black px-4 py-2 rounded-xl font-bold brutal-button hidden sm:flex items-center gap-2 text-sm">
+                🏠 Menu Utama
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex flex-col items-center p-4 md:p-8 w-full max-w-6xl mx-auto relative z-10">
+        
+        <!-- ============================== -->
+        <!-- VIEW 1: HOME DASHBOARD         -->
+        <!-- ============================== -->
+        <div id="view-home" class="w-full flex flex-col items-center justify-center min-h-[75vh] animate-fade-in">
+            <div class="text-center mb-12 brutal-box bg-white px-10 py-6 transform -rotate-1">
+                <div class="text-6xl mb-2">🐝</div>
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-2 uppercase tracking-tight">Selamat Datang!</h2>
+                <p class="text-xl md:text-2xl font-bold text-gray-700">Mari belajar seru bersama lebah ceria.</p>
+            </div>
+
+            <!-- Kartu Pilihan Fitur Warna-warni (Sejajar Kiri-Kanan) -->
+            <div class="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-4xl px-2 md:px-4">
+                
+                <!-- Card: Materi (Cyan/Biru Terang) -->
+                <div onclick="showView('materi')" class="cursor-pointer brutal-box brutal-card-hover bg-cyan-400 p-4 md:p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 md:w-24 md:h-24 bg-white border-4 border-black rounded-full flex items-center justify-center text-3xl md:text-5xl mb-4 md:mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        📖
+                    </div>
+                    <h3 class="text-xl md:text-3xl font-black text-black mb-2 md:mb-3 uppercase">Materi Belajar</h3>
+                    <p class="text-gray-900 font-bold text-xs md:text-lg mb-4 md:mb-6">Pelajari materi Bab 1 dan Bab 2 dengan tampilan seru dan menyenangkan.</p>
+                    <div class="w-full bg-white text-black font-black py-2 md:py-3 rounded-xl border-4 border-black text-sm md:text-xl hover:bg-yellow-400 transition-colors">
+                        Mulai Belajar 🚀
+                    </div>
+                </div>
+
+                <!-- Card: Kuis (Pink/Merah Muda) -->
+                <div onclick="showView('kuis-pilih-bab')" class="cursor-pointer brutal-box brutal-card-hover bg-pink-400 p-4 md:p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 md:w-24 md:h-24 bg-white border-4 border-black rounded-full flex items-center justify-center text-3xl md:text-5xl mb-4 md:mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        ✍️
+                    </div>
+                    <h3 class="text-xl md:text-3xl font-black text-black mb-2 md:mb-3 uppercase">Uji Kuis</h3>
+                    <p class="text-gray-900 font-bold text-xs md:text-lg mb-4 md:mb-6">Uji ingatanmu tentang Pancasila dengan soal model presentasi slide!</p>
+                    <div class="w-full bg-white text-black font-black py-2 md:py-3 rounded-xl border-4 border-black text-sm md:text-xl hover:bg-yellow-400 transition-colors">
+                        Mulai Kuis 🎯
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- VIEW 2: MATERI                 -->
+        <!-- ============================== -->
+        <div id="view-materi" class="hidden w-full max-w-4xl space-y-8">
+            <!-- Header dengan Tombol Kembali -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 brutal-box p-4 bg-gray-900 text-white">
+                <h2 class="text-3xl font-black text-yellow-400 tracking-wide uppercase">📖 Materi Belajar</h2>
+                <button onclick="showView('home')" class="bg-yellow-400 text-black font-black px-6 py-3 rounded-xl brutal-button w-full sm:w-auto text-lg">
+                    ⬅ Kembali ke Menu Utama
+                </button>
+            </div>
+
+            <!-- Bab 1 -->
+            <div class="brutal-box overflow-hidden bg-white">
+                <div class="bg-cyan-400 text-black border-b-4 border-black p-5 text-2xl font-black uppercase">
+                    Bab 1: Aku Patuh Aturan 🏡
+                </div>
+                <div class="p-6 md:p-8 text-lg font-semibold leading-relaxed">
+                    <p class="mb-4">Halo anak-anak hebat! Di rumah kita pasti ada aturan. Aturan dibuat agar hidup kita menjadi tertib, rukun, dan damai.</p>
+                    
+                    <div class="text-cyan-600 font-black text-xl mt-6 mb-3 border-b-4 border-cyan-300 inline-block">A. Berbagai Aturan di Keluargaku</div>
+                    <ul class="list-disc ml-8 mb-6 space-y-2 text-gray-800">
+                        <li><span class="font-bold bg-yellow-200 px-1">Bangun pagi</span> tepat waktu agar tidak terlambat sekolah.</li>
+                        <li><span class="font-bold bg-yellow-200 px-1">Merapikan tempat tidur</span> setelah bangun tidur.</li>
+                        <li><span class="font-bold bg-yellow-200 px-1">Berpamitan</span> dan mencium tangan orang tua sebelum keluar rumah.</li>
+                        <li>Mencuci tangan sebelum dan sesudah makan.</li>
+                        <li>Belajar dan mengerjakan PR pada malam hari.</li>
+                    </ul>
+
+                    <div class="text-cyan-600 font-black text-xl mt-6 mb-3 border-b-4 border-cyan-300 inline-block">B. Sikapku Mematuhi Aturan</div>
+                    <ul class="list-disc ml-8 mb-6 space-y-2 text-gray-800">
+                        <li>Melaksanakan aturan dengan <strong>senang hati</strong>, bukan karena terpaksa.</li>
+                        <li>Bersikap <strong>jujur</strong> apabila melakukan kesalahan dan berani meminta maaf.</li>
+                        <li><strong>Disiplin</strong> dan tidak menunda-nunda pekerjaan.</li>
+                    </ul>
+
+                    <div class="text-cyan-600 font-black text-xl mt-6 mb-3 border-b-4 border-cyan-300 inline-block">C. Cerita Tentang Patuh Aturan</div>
+                    <div class="bg-yellow-300 p-6 rounded-xl border-4 border-black text-gray-900 font-bold italic shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        "Budi adalah anak kelas 2 SD. Setiap pagi, Budi bangun pukul 05.00. Ia langsung merapikan selimut dan bantalnya. Setelah mandi dan sarapan, Budi selalu berpamitan kepada Ayah dan Ibu sebelum berangkat ke sekolah. Ayah dan Ibu sangat bangga kepada Budi karena Budi anak yang patuh pada aturan."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bab 2 -->
+            <div class="brutal-box overflow-hidden bg-white mb-10">
+                <div class="bg-pink-400 text-black border-b-4 border-black p-5 text-2xl font-black uppercase">
+                    Bab 2: Aku Berperilaku Pancasila 🦅
+                </div>
+                <div class="p-6 md:p-8 text-lg font-semibold leading-relaxed">
+                    <div class="text-pink-600 font-black text-xl mb-3 border-b-4 border-pink-300 inline-block">A. Lambang Pancasila</div>
+                    <p class="mb-6 text-gray-800">Lambang negara kita adalah <strong class="bg-yellow-200 px-1">Burung Garuda Pancasila</strong>. Garuda tampak gagah menoleh ke kanan. Di dadanya terdapat perisai yang berisi lambang-lambang sila Pancasila. Di kakinya, Garuda mencengkeram pita bertuliskan <strong>Bhinneka Tunggal Ika</strong> (berbeda-beda tetapi tetap satu jua).</p>
+
+                    <div class="text-pink-600 font-black text-xl mt-6 mb-3 border-b-4 border-pink-300 inline-block">B. Sila-Sila dalam Pancasila</div>
+                    <ol class="list-decimal ml-8 mb-6 space-y-2 font-black text-gray-900">
+                        <li>Ketuhanan Yang Maha Esa.</li>
+                        <li>Kemanusiaan yang adil dan beradab.</li>
+                        <li>Persatuan Indonesia.</li>
+                        <li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan.</li>
+                        <li>Keadilan sosial bagi seluruh rakyat Indonesia.</li>
+                    </ol>
+
+                    <div class="text-pink-600 font-black text-xl mt-6 mb-3 border-b-4 border-pink-300 inline-block">C. Arti dan Makna Lambang Pancasila</div>
+                    <ul class="list-none space-y-4 mb-6 text-gray-800">
+                        <li class="flex items-center gap-3"><span class="text-3xl bg-gray-100 border-2 border-black rounded-lg p-1">⭐</span> <span><strong>Bintang (Sila 1):</strong> Cahaya terang dari Tuhan untuk manusia.</span></li>
+                        <li class="flex items-center gap-3"><span class="text-3xl bg-gray-100 border-2 border-black rounded-lg p-1">⛓️</span> <span><strong>Rantai (Sila 2):</strong> Gelang-gelang yang menyatu berarti saling membantu.</span></li>
+                        <li class="flex items-center gap-3"><span class="text-3xl bg-gray-100 border-2 border-black rounded-lg p-1">🌳</span> <span><strong>Pohon Beringin (Sila 3):</strong> Tempat berteduh, lambang persatuan.</span></li>
+                        <li class="flex items-center gap-3"><span class="text-3xl bg-gray-100 border-2 border-black rounded-lg p-1">🐂</span> <span><strong>Kepala Banteng (Sila 4):</strong> Bermusyawarah mengambil keputusan.</span></li>
+                        <li class="flex items-center gap-3"><span class="text-3xl bg-gray-100 border-2 border-black rounded-lg p-1">🌾</span> <span><strong>Padi & Kapas (Sila 5):</strong> Pangan dan sandang kemakmuran rakyat.</span></li>
+                    </ul>
+
+                    <div class="text-pink-600 font-black text-xl mt-6 mb-3 border-b-4 border-pink-300 inline-block">D. Menerapkan Nilai Pancasila di Rumah</div>
+                    <ul class="list-disc ml-8 mb-6 space-y-2 text-gray-800">
+                        <li><strong>Sila 1:</strong> Berdoa sebelum makan dan rajin beribadah.</li>
+                        <li><strong>Sila 2:</strong> Menyayangi adik, membantu ibu menyapu.</li>
+                        <li><strong>Sila 3:</strong> Hidup rukun di rumah, tidak bertengkar.</li>
+                        <li><strong>Sila 4:</strong> Berdiskusi menentukan tempat liburan.</li>
+                        <li><strong>Sila 5:</strong> Bersikap adil membagi makanan.</li>
+                    </ul>
+
+                    <div class="text-pink-600 font-black text-xl mt-6 mb-3 border-b-4 border-pink-300 inline-block">E. Mengenal Perumus Pancasila</div>
+                    <p class="mb-6 text-gray-800">Tokoh pahlawan perumus dasar negara kita: <strong>Ir. Soekarno</strong>, <strong>Drs. Mohammad Hatta</strong>, <strong>Mr. Mohammad Yamin</strong>, dan <strong>Prof. Dr. Soepomo</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="text-center pb-12">
+                <button onclick="showView('kuis-pilih-bab')" class="bg-pink-500 text-white font-black text-2xl px-10 py-5 rounded-2xl brutal-button uppercase tracking-wider">
+                    Lanjut Uji Kuis Sekarang! 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- VIEW 3: KUIS - PILIH BAB       -->
+        <!-- ============================== -->
+        <div id="view-kuis-pilih-bab" class="hidden w-full max-w-4xl">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4 brutal-box p-4 bg-gray-900 text-white">
+                <h2 class="text-3xl font-black text-yellow-400 tracking-wide uppercase">✍️ Pilih Bab Kuis</h2>
+                <button onclick="showView('home')" class="bg-yellow-400 text-black font-black px-6 py-3 rounded-xl brutal-button w-full sm:w-auto text-lg">
+                    ⬅ Kembali ke Menu Utama
+                </button>
+            </div>
+            
+            <!-- Pilihan Bab (Sejajar Kiri-Kanan) -->
+            <div class="grid grid-cols-2 gap-4 md:gap-8">
+                <!-- Pilihan Bab 1 -->
+                <div onclick="pilihBab(1)" class="cursor-pointer brutal-box brutal-card-hover bg-cyan-400 p-4 md:p-8 flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+                    <div class="text-4xl md:text-6xl bg-white border-4 border-black w-16 h-16 md:w-24 md:h-24 flex items-center justify-center rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shrink-0">🏡</div>
+                    <div>
+                        <h3 class="text-xl md:text-3xl font-black text-black uppercase mb-1">Bab 1</h3>
+                        <p class="text-black font-bold text-sm md:text-xl leading-tight">Aku Patuh Aturan</p>
+                        <p class="text-[10px] md:text-sm font-bold bg-black text-white inline-block px-2 md:px-3 py-1 rounded-full mt-2">25 Soal Tersedia</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Bab 2 -->
+                <div onclick="pilihBab(2)" class="cursor-pointer brutal-box brutal-card-hover bg-pink-400 p-4 md:p-8 flex flex-col md:flex-row items-center gap-4 md:gap-6 text-center md:text-left">
+                    <div class="text-4xl md:text-6xl bg-white border-4 border-black w-16 h-16 md:w-24 md:h-24 flex items-center justify-center rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shrink-0">🦅</div>
+                    <div>
+                        <h3 class="text-xl md:text-3xl font-black text-black uppercase mb-1">Bab 2</h3>
+                        <p class="text-black font-bold text-sm md:text-xl leading-tight">Berperilaku Pancasila</p>
+                        <p class="text-[10px] md:text-sm font-bold bg-black text-white inline-block px-2 md:px-3 py-1 rounded-full mt-2">25 Soal Tersedia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- VIEW 4: KUIS - FORM IDENTITAS  -->
+        <!-- ============================== -->
+        <div id="view-kuis-form" class="hidden w-full max-w-2xl mx-auto">
+            <div class="brutal-box bg-white p-8 md:p-10 relative">
+                <button onclick="showView('kuis-pilih-bab')" class="bg-gray-900 text-white font-bold px-4 py-2 rounded-lg border-2 border-black absolute top-4 left-4 hover:bg-gray-700 transition">
+                    &larr; Batal
+                </button>
+                <div class="text-center mt-10 mb-8">
+                    <h2 class="text-3xl font-black text-black uppercase mb-4">Persiapan Kuis 📝</h2>
+                    <div id="label-bab-terpilih" class="inline-block bg-yellow-400 text-black border-4 border-black font-black px-6 py-2 rounded-full text-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <!-- Disuntikkan via JS -->
+                    </div>
+                </div>
+                
+                <div class="space-y-6 font-bold text-lg">
+                    <div>
+                        <label class="block text-black mb-2 uppercase tracking-wide">Nama Lengkap</label>
+                        <input type="text" id="input-nama" placeholder="Contoh: Fudak WInduko" class="w-full px-5 py-4 rounded-xl border-4 border-black focus:bg-yellow-100 outline-none transition-colors text-black font-bold text-xl">
+                    </div>
+                    <div>
+                        <label class="block text-black mb-2 uppercase tracking-wide">Asal Sekolah</label>
+                        <input type="text" id="input-sekolah" placeholder="Contoh: SDN Ngadirejo 03" class="w-full px-5 py-4 rounded-xl border-4 border-black focus:bg-yellow-100 outline-none transition-colors text-black font-bold text-xl">
+                    </div>
+                    <div>
+                        <label class="block text-black mb-2 uppercase tracking-wide">Kelas</label>
+                        <input type="text" id="input-kelas" placeholder="Diisi manual, contoh: II A" class="w-full px-5 py-4 rounded-xl border-4 border-black focus:bg-yellow-100 outline-none transition-colors text-black font-bold text-xl">
+                    </div>
+                    <div>
+                        <label class="block text-black mb-2 uppercase tracking-wide">Banyak Soal</label>
+                        <select id="input-jumlah" class="w-full px-5 py-4 rounded-xl border-4 border-black bg-white cursor-pointer focus:bg-yellow-100 outline-none text-black font-bold text-xl appearance-none">
+                            <option value="15">🎯 15 Soal (Singkat)</option>
+                            <option value="20">🎯 20 Soal (Sedang)</option>
+                            <option value="25">🎯 25 Soal (Lengkap)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pt-6">
+                        <button onclick="mulaiKuis()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-black py-5 rounded-2xl text-2xl brutal-button uppercase">
+                            Mulai Kuis Sekarang! 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- VIEW 5: KUIS - PLAY AREA (SLIDE) -->
+        <!-- ============================== -->
+        <div id="view-kuis-play" class="hidden w-full max-w-4xl mx-auto">
+            
+            <!-- Header Mode Slide -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 brutal-box bg-gray-900 text-white p-4">
+                <div class="bg-yellow-400 text-black border-4 border-black font-black px-6 py-2 rounded-xl">
+                    SOAL: <span id="q-current" class="text-2xl">1</span> / <span id="q-total" class="text-xl">15</span>
+                </div>
+                <div class="text-yellow-400 font-black text-xl uppercase tracking-wider" id="player-name-display"></div>
+                <button onclick="showView('kuis-pilih-bab')" class="bg-red-500 text-white font-bold px-4 py-2 rounded-lg border-2 border-black hover:bg-red-600">
+                    Akhiri Kuis ❌
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-white border-4 border-black rounded-full h-6 mb-8 relative overflow-hidden brutal-button">
+                <div id="progress-bar" class="bg-green-500 h-full transition-all duration-300 ease-out border-r-4 border-black" style="width: 0%;"></div>
+            </div>
+
+            <!-- Kontainer Slide Soal -->
+            <div id="kuis-slide" class="brutal-box bg-white p-8 md:p-12 mb-6 min-h-[400px] flex flex-col justify-center">
+                <h3 id="question-text" class="text-2xl md:text-4xl font-black text-black mb-10 leading-snug border-l-8 border-yellow-400 pl-6">
+                    Pertanyaan akan muncul di sini?
+                </h3>
+
+                <div id="options-container" class="grid grid-cols-1 gap-5">
+                    <!-- Options disuntikkan via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- VIEW 6: KUIS - HASIL           -->
+        <!-- ============================== -->
+        <div id="view-kuis-result" class="hidden w-full max-w-4xl mx-auto brutal-box bg-white p-8 md:p-12 text-center">
+            <div class="mb-10">
+                <div class="text-7xl mb-4">🎉</div>
+                <h2 class="text-5xl md:text-6xl font-black text-black mb-4 uppercase">Kuis Selesai!</h2>
+                <p class="text-2xl text-gray-800 font-bold bg-yellow-300 inline-block px-6 py-2 border-4 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" id="res-bab-info"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 text-left">
+                <!-- Profil -->
+                <div class="bg-cyan-100 p-8 border-4 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                    <h4 class="font-black text-black border-b-4 border-black pb-3 mb-5 text-2xl uppercase">Identitas Siswa</h4>
+                    <p class="mb-3 text-xl font-bold">Nama: <span id="res-nama" class="text-cyan-800 font-black"></span></p>
+                    <p class="mb-3 text-xl font-bold">Sekolah: <span id="res-sekolah" class="text-cyan-800 font-black"></span></p>
+                    <p class="text-xl font-bold">Kelas: <span id="res-kelas" class="text-cyan-800 font-black"></span></p>
+                </div>
+                
+                <!-- Skor Akhir -->
+                <div class="bg-yellow-400 p-8 border-4 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-center items-center text-center">
+                    <p class="text-black font-black uppercase text-2xl mb-2">NILAI AKHIR</p>
+                    <div class="text-8xl font-black text-black bg-white px-8 py-4 border-4 border-black rounded-2xl shadow-[inset_4px_4px_0px_0px_rgba(0,0,0,0.2)]" id="res-nilai">100</div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-8 mb-12 flex-wrap">
+                <div class="bg-green-400 border-4 border-black rounded-xl px-10 py-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-w-[200px]">
+                    <div class="text-5xl font-black text-black mb-2" id="res-benar">0</div>
+                    <div class="text-lg text-black font-black uppercase">BENAR ✅</div>
+                </div>
+                <div class="bg-red-400 border-4 border-black rounded-xl px-10 py-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-w-[200px]">
+                    <div class="text-5xl font-black text-black mb-2" id="res-salah">0</div>
+                    <div class="text-lg text-black font-black uppercase">SALAH ❌</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-6 pt-6 border-t-8 border-black">
+                <button onclick="downloadWord()" class="px-8 py-5 bg-blue-600 text-white font-black rounded-xl text-xl brutal-button uppercase flex items-center justify-center gap-3">
+                    📥 Download Ms Word
+                </button>
+                <button onclick="showView('home')" class="px-8 py-5 bg-gray-900 text-yellow-400 font-black rounded-xl text-xl brutal-button uppercase">
+                    🏠 Menu Utama
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="w-full text-center py-5 bg-gray-900 text-yellow-400 border-t-4 border-black z-10 mt-auto">
+        <p class="font-black text-sm md:text-base uppercase tracking-wide">© 2026 MacthAplikasi - Media Pembelajaran Interaktif.</p>
+        <p class="font-bold text-xs md:text-sm mt-1 text-gray-300">Created By Fudak Winduko</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA BANK SOAL PER BAB (Masing-masing 25)
+        // ==========================================
+
+        const bankSoalBab1 = [
+            { q: "Aturan dibuat agar hidup kita menjadi...", options: ["Kacau dan berantakan", "Tertib dan damai", "Sedih dan marah"], answer: 1 },
+            { q: "Setelah bangun tidur, yang seharusnya aku lakukan adalah...", options: ["Bermain handphone", "Menangis keras", "Merapikan tempat tidur"], answer: 2 },
+            { q: "Saat hendak berangkat ke sekolah, aku harus...", options: ["Diam saja", "Berpamitan kepada orang tua", "Minta uang sambil marah"], answer: 1 },
+            { q: "Contoh aturan yang baik di meja makan adalah...", options: ["Makan sambil berlari", "Membuang sisa makanan", "Mencuci tangan sebelum makan"], answer: 2 },
+            { q: "Jika aku melanggar aturan di rumah, aku harus...", options: ["Meminta maaf", "Marah-marah", "Sembunyi"], answer: 0 },
+            { q: "Sikap mematuhi aturan melatih kita menjadi anak yang...", options: ["Disiplin", "Malas", "Penakut"], answer: 0 },
+            { q: "Membantu ibu menyapu lantai adalah contoh anak yang...", options: ["Patuh aturan", "Suka bermain", "Pemarah"], answer: 0 },
+            { q: "Selesai bermain boneka atau mobil-mobilan, mainan sebaiknya...", options: ["Dibiarkan berserakan", "Dirapikan kembali ke tempatnya", "Dibuang ke tempat sampah"], answer: 1 },
+            { q: "Menonton TV sebaiknya dilakukan setelah...", options: ["Belajar dan mengerjakan PR", "Bangun tidur pagi", "Sedang makan"], answer: 0 },
+            { q: "Cerita: Budi selalu merapikan bukunya setelah belajar. Budi adalah anak yang...", options: ["Nakal", "Pemalas", "Patuh aturan"], answer: 2 },
+            { q: "Aturan di rumah biasanya dibuat oleh...", options: ["Guru", "Tetangga", "Orang tua"], answer: 2 },
+            { q: "Jika rumah berantakan, sikap kita seharusnya...", options: ["Segera merapikannya", "Membiarkan saja", "Menyuruh adik"], answer: 0 },
+            { q: "Sebelum bermain keluar rumah, aku harus...", options: ["Diam-diam pergi", "Meminta izin pada orang tua", "Menangis"], answer: 1 },
+            { q: "Setelah pulang sekolah sebaiknya kita...", options: ["Langsung pulang ke rumah", "Bermain ke tempat jauh", "Jajan sembarangan"], answer: 0 },
+            { q: "Sepatu setelah dipakai harus diletakkan di...", options: ["Atas kasur", "Ruang tamu", "Rak sepatu"], answer: 2 },
+            { q: "Pakaian kotor sebaiknya diletakkan di...", options: ["Lantai kamar", "Keranjang cucian", "Lemari pakaian"], answer: 1 },
+            { q: "Menjaga kebersihan badan dilakukan dengan mandi ... sehari.", options: ["Dua kali", "Satu kali", "Tiga hari sekali"], answer: 0 },
+            { q: "Saat sedang makan, kita tidak boleh...", options: ["Duduk tenang", "Berdoa", "Berbicara atau bersuara"], answer: 2 },
+            { q: "Supaya gigi tidak berlubang, kita harus rajin...", options: ["Makan permen", "Menggosok gigi", "Minum es"], answer: 1 },
+            { q: "Mematuhi aturan akan membuat orang tua merasa...", options: ["Bangga dan senang", "Marah", "Kecewa"], answer: 0 },
+            { q: "Contoh aturan pada malam hari adalah...", options: ["Bermain bola di luar", "Tidur tidak larut malam", "Menonton TV sampai pagi"], answer: 1 },
+            { q: "Menjaga kebersihan kamar tidur adalah tugas...", options: ["Sendiri", "Ibu saja", "Kakak"], answer: 0 },
+            { q: "Saat orang tua menasihati, kita harus...", options: ["Menutup telinga", "Membantah", "Mendengarkan dengan baik"], answer: 2 },
+            { q: "Jarak yang baik saat menonton TV adalah...", options: ["Sangat dekat", "Tidak terlalu dekat", "Menempel pada layar"], answer: 1 },
+            { q: "Berjalan di dalam rumah sebaiknya...", options: ["Tidak berlarian", "Sambil melompat", "Sambil berteriak"], answer: 0 }
+        ];
+
+        const bankSoalBab2 = [
+            { q: "Lambang negara kita Indonesia adalah...", options: ["Burung Merpati", "Burung Garuda", "Burung Elang"], answer: 1 },
+            { q: "Sila pertama Pancasila dilambangkan dengan gambar...", options: ["Bintang", "Rantai", "Pohon Beringin"], answer: 0 },
+            { q: "Bunyi sila pertama Pancasila adalah...", options: ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Ketuhanan Yang Maha Esa"], answer: 2 },
+            { q: "Sila ketiga 'Persatuan Indonesia' dilambangkan dengan...", options: ["Kepala Banteng", "Pohon Beringin", "Padi dan Kapas"], answer: 1 },
+            { q: "Semboyan pada pita yang dicengkeram Burung Garuda adalah...", options: ["Bhinneka Tunggal Ika", "Tut Wuri Handayani", "Pancasila Jaya"], answer: 0 },
+            { q: "Contoh penerapan sila pertama di lingkungan rumah adalah...", options: ["Berdoa sebelum makan", "Berkelahi dengan adik", "Menonton televisi terus"], answer: 0 },
+            { q: "Adil saat membagi makanan ringan dengan adik sesuai dengan pengamalan sila ke...", options: ["Satu", "Tiga", "Lima"], answer: 2 },
+            { q: "Salah satu pahlawan tokoh perumus Pancasila adalah...", options: ["Pangeran Diponegoro", "Ir. Soekarno", "Ki Hajar Dewantara"], answer: 1 },
+            { q: "Rantai emas adalah lambang dari sila ke...", options: ["Dua", "Tiga", "Empat"], answer: 0 },
+            { q: "Bermusyawarah menentukan tempat liburan adalah contoh sikap sila ke...", options: ["Dua", "Tiga", "Empat"], answer: 2 },
+            { q: "Sikap pahlawan yang bisa kita tiru dan teladani adalah...", options: ["Rela berkorban", "Cepat menyerah", "Suka berbohong"], answer: 0 },
+            { q: "Kepala Banteng melambangkan sila Pancasila yang ke...", options: ["Dua", "Empat", "Lima"], answer: 1 },
+            { q: "Padi dan kapas melambangkan sila Pancasila yang ke...", options: ["Tiga", "Empat", "Lima"], answer: 2 },
+            { q: "Beribadah bersama keluarga mencerminkan nilai Pancasila berlambang...", options: ["Bintang", "Rantai", "Kepala Banteng"], answer: 0 },
+            { q: "Arti pita 'Bhinneka Tunggal Ika' di kaki Garuda adalah...", options: ["Rajin pangkal pandai", "Berbeda-beda tetapi tetap satu jua", "Bersatu kita teguh"], answer: 1 },
+            { q: "Warna pada perisai garuda Pancasila adalah...", options: ["Merah dan putih", "Hijau dan kuning", "Biru dan merah"], answer: 0 },
+            { q: "Bintang pada perisai burung Garuda bersudut...", options: ["Tiga", "Empat", "Lima"], answer: 2 },
+            { q: "Menolong adik yang terjatuh adalah pengamalan sila ke...", options: ["Satu", "Dua", "Tiga"], answer: 1 },
+            { q: "Bergotong royong membersihkan rumah adalah pengamalan sila ke...", options: ["Satu", "Dua", "Tiga"], answer: 2 },
+            { q: "Tidak memaksakan kehendak saat bermain sesuai sila ke...", options: ["Empat", "Tiga", "Lima"], answer: 0 },
+            { q: "Rajin menabung adalah contoh sikap yang sesuai dengan sila ke...", options: ["Empat", "Lima", "Dua"], answer: 1 },
+            { q: "Bersyukur kepada Tuhan adalah contoh pengamalan sila ke...", options: ["Satu", "Dua", "Tiga"], answer: 0 },
+            { q: "Dasar negara Indonesia adalah...", options: ["UUD 1945", "Bhinneka Tunggal Ika", "Pancasila"], answer: 2 },
+            { q: "Bulu pada sayap burung Garuda berjumlah...", options: ["Delapan", "Tujuh belas", "Empat puluh lima"], answer: 1 },
+            { q: "Menghormati teman yang sedang beribadah sesuai dengan sila ke...", options: ["Satu", "Dua", "Tiga"], answer: 0 }
+        ];
+
+        // ==========================================
+        // STATE APLIKASI
+        // ==========================================
+        let currentView = 'home';
+        let idBabTerpilih = 0; 
+        let namaBabTerpilih = '';
+        
+        let siswaData = { nama: '', sekolah: '', kelas: '' };
+        let soalKuisAktif = [];
+        let jawabanSiswa = [];
+        let indexSoal = 0;
+        let nilaiAkhir = 0;
+        let jumlahBenar = 0;
+        let jumlahSalah = 0;
+
+        // ==========================================
+        // MANAJEMEN VIEW (UI ROUTING)
+        // ==========================================
+        const semuaView = [
+            'view-home', 
+            'view-materi', 
+            'view-kuis-pilih-bab', 
+            'view-kuis-form', 
+            'view-kuis-play', 
+            'view-kuis-result'
+        ];
+
+        function showView(viewName) {
+            // Normalisasi nama view untuk mencegah error null referensi
+            // Mendukung parameter 'home' maupun 'view-home'
+            let targetId = viewName.startsWith('view-') ? viewName : 'view-' + viewName;
+
+            if(targetId === 'view-home') {
+                resetKuisData();
+            }
+            
+            semuaView.forEach(v => {
+                let el = document.getElementById(v);
+                if (el) el.classList.add('hidden'); // Memastikan elemen tidak null sebelum modifikasi
+            });
+            
+            let targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+            
+            currentView = targetId;
+            window.scrollTo(0,0);
+        }
+
+        // ==========================================
+        // LOGIKA KUIS MASA KINI (SLIDE)
+        // ==========================================
+        function pilihBab(bab) {
+            idBabTerpilih = bab;
+            if(bab === 1) {
+                namaBabTerpilih = "Bab 1: Aku Patuh Aturan";
+            } else {
+                namaBabTerpilih = "Bab 2: Aku Berperilaku Pancasila";
+            }
+            document.getElementById('label-bab-terpilih').innerText = `${namaBabTerpilih}`;
+            showView('view-kuis-form');
+        }
+
+        function shuffleArray(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function mulaiKuis() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const sekolah = document.getElementById('input-sekolah').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim();
+            const jumlah = parseInt(document.getElementById('input-jumlah').value);
+
+            if (!nama || !sekolah || !kelas) {
+                alert("Hei, pastikan Nama, Asal Sekolah, dan Kelas sudah diisi semua ya! 🐝");
+                return;
+            }
+
+            siswaData = { nama, sekolah, kelas };
+            let bankSoalUtama = idBabTerpilih === 1 ? bankSoalBab1 : bankSoalBab2;
+            let acakBankSoal = shuffleArray(bankSoalUtama);
+            soalKuisAktif = acakBankSoal.slice(0, jumlah);
+            
+            jawabanSiswa = [];
+            indexSoal = 0;
+
+            document.getElementById('player-name-display').innerText = `👋 Hai, ${nama}!`;
+            document.getElementById('q-total').innerText = jumlah;
+            
+            renderSoal();
+            showView('view-kuis-play');
+        }
+
+        function renderSoal() {
+            // Trigger Animasi Slide
+            const slideBox = document.getElementById('kuis-slide');
+            slideBox.classList.remove('slide-in');
+            void slideBox.offsetWidth; // Memicu ulang reflow DOM
+            slideBox.classList.add('slide-in');
+
+            // Update Teks Soal & Progress
+            const soalData = soalKuisAktif[indexSoal];
+            document.getElementById('q-current').innerText = indexSoal + 1;
+            document.getElementById('question-text').innerText = `${soalData.q}`;
+
+            // Hitung persentase progress bar
+            const persentase = ((indexSoal) / soalKuisAktif.length) * 100;
+            document.getElementById('progress-bar').style.width = `${persentase}%`;
+
+            // Buat Tombol Jawaban
+            const optionContainer = document.getElementById('options-container');
+            optionContainer.innerHTML = '';
+
+            soalData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                // Menggunakan brutal-button untuk opsi kuis
+                btn.className = "w-full text-left p-6 bg-yellow-100 hover:bg-yellow-400 border-4 border-black rounded-xl font-bold text-black text-xl md:text-2xl flex items-center transition-colors brutal-button";
+                
+                const abjad = String.fromCharCode(65 + idx);
+                btn.innerHTML = `<span class="shrink-0 flex items-center justify-center w-12 h-12 bg-white border-4 border-black rounded-lg mr-5 text-2xl font-black">${abjad}</span> <span>${opt}</span>`;
+                
+                // Ketika klik, proses jawaban
+                btn.onclick = () => pilihJawaban(idx);
+                
+                optionContainer.appendChild(btn);
+            });
+        }
+
+        function pilihJawaban(optIndex) {
+            jawabanSiswa.push({
+                qData: soalKuisAktif[indexSoal],
+                selected: optIndex,
+                isCorrect: optIndex === soalKuisAktif[indexSoal].answer
+            });
+
+            indexSoal++;
+
+            if (indexSoal < soalKuisAktif.length) {
+                renderSoal(); // Lanjut ke slide soal berikutnya
+            } else {
+                akhiriKuis();
+            }
+        }
+
+        function akhiriKuis() {
+            // Progress Bar Full
+            document.getElementById('progress-bar').style.width = `100%`;
+
+            jumlahBenar = jawabanSiswa.filter(j => j.isCorrect).length;
+            jumlahSalah = soalKuisAktif.length - jumlahBenar;
+            const jumlahSoal = soalKuisAktif.length;
+
+            // Logika perhitungan nilai sesuai jumlah soal
+            if (jumlahSoal === 15) {
+                nilaiAkhir = Math.round((jumlahBenar * 20) / 3);
+            } else if (jumlahSoal === 20) {
+                nilaiAkhir = jumlahBenar * 5;
+            } else if (jumlahSoal === 25) {
+                nilaiAkhir = jumlahBenar * 4;
+            }
+
+            if(nilaiAkhir > 100) nilaiAkhir = 100;
+
+            // Tampilkan Hasil
+            document.getElementById('res-bab-info').innerText = `${namaBabTerpilih}`;
+            document.getElementById('res-nama').innerText = siswaData.nama;
+            document.getElementById('res-sekolah').innerText = siswaData.sekolah;
+            document.getElementById('res-kelas').innerText = siswaData.kelas;
+            document.getElementById('res-nilai').innerText = nilaiAkhir;
+            document.getElementById('res-benar').innerText = jumlahBenar;
+            document.getElementById('res-salah').innerText = jumlahSalah;
+
+            showView('view-kuis-result');
+        }
+
+        function resetKuisData() {
+            idBabTerpilih = 0;
+            namaBabTerpilih = '';
+            indexSoal = 0;
+            jawabanSiswa = [];
+            soalKuisAktif = [];
+            document.getElementById('progress-bar').style.width = `0%`;
+        }
+
+        // ==========================================
+        // DOWNLOAD MS WORD
+        // ==========================================
+        function downloadWord() {
+            const jumlahSoal = soalKuisAktif.length;
+            
+            let rowRincian = '';
+            jawabanSiswa.forEach((item, idx) => {
+                const soal = item.qData.q;
+                const jawabSiswaTeks = item.qData.options[item.selected];
+                const jawabBenarTeks = item.qData.options[item.qData.answer];
+                const status = item.isCorrect ? '<span style="color:green;font-weight:bold;">BENAR</span>' : '<span style="color:red;font-weight:bold;">SALAH</span>';
+                
+                rowRincian += `
+                    <tr>
+                        <td align="center">${idx + 1}</td>
+                        <td>${soal}</td>
+                        <td>${jawabSiswaTeks}</td>
+                        <td>${jawabBenarTeks}</td>
+                        <td align="center">${status}</td>
+                    </tr>
+                `;
+            });
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Hasil Evaluasi Belajar</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; font-size: 12pt; color: #000; }
+                        h1 { text-align: center; color: #111827; font-size: 16pt; margin-bottom: 5px; font-weight: bold;}
+                        h3 { text-align: center; color: #333; font-size: 12pt; margin-top: 0; font-weight: normal;}
+                        h2 { font-size: 13pt; margin-top: 20px; border-bottom: 2px solid #000; padding-bottom: 5px; font-weight: bold;}
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                        table, th, td { border: 1px solid black; }
+                        th { background-color: #facc15; padding: 8px; text-align: center; font-weight: bold; }
+                        td { padding: 6px 8px; vertical-align: top; }
+                        .no-border, .no-border td { border: none; padding: 4px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>HASIL EVALUASI PANCASILA KLS 2</h1>
+                    <h3>Topik: ${namaBabTerpilih}</h3>
+                    
+                    <h2>1. Identitas Siswa</h2>
+                    <table class="no-border" style="width: 50%;">
+                        <tr><td style="width: 120px; font-weight: bold;">Nama Lengkap</td><td>: ${siswaData.nama}</td></tr>
+                        <tr><td style="font-weight: bold;">Asal Sekolah</td><td>: ${siswaData.sekolah}</td></tr>
+                        <tr><td style="font-weight: bold;">Kelas</td><td>: ${siswaData.kelas}</td></tr>
+                    </table>
+
+                    <h2>2. Rekapitulasi Nilai</h2>
+                    <table>
+                        <tr>
+                            <th>Total Soal</th>
+                            <th>Jawaban Benar</th>
+                            <th>Jawaban Salah</th>
+                            <th>NILAI AKHIR</th>
+                        </tr>
+                        <tr>
+                            <td align="center">${jumlahSoal}</td>
+                            <td align="center" style="color: green; font-weight: bold;">${jumlahBenar}</td>
+                            <td align="center" style="color: red; font-weight: bold;">${jumlahSalah}</td>
+                            <td align="center" style="font-size: 18pt; font-weight: bold;">${nilaiAkhir}</td>
+                        </tr>
+                    </table>
+
+                    <h2>3. Rincian Jawaban (Untuk Bahan Belajar)</h2>
+                    <table>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="35%">Soal</th>
+                            <th width="25%">Jawaban Kamu</th>
+                            <th width="25%">Kunci Jawaban</th>
+                            <th width="10%">Status</th>
+                        </tr>
+                        ${rowRincian}
+                    </table>
+                    
+                    <br>
+                    <p style="text-align: right; font-style: italic; font-size: 10pt;">Digenerate otomatis oleh Sistem Media Pembelajaran PancasilaKLS2</p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], {
+                type: 'application/msword'
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Hasil_Kuis_Bab${idBabTerpilih}_${siswaData.nama.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
